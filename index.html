@@ -15,8 +15,8 @@
   body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; line-height:1.4;}
   a{color:var(--blue); text-decoration:none;} a:hover{text-decoration:underline;}
-  .deck{height:100vh; overflow-y:scroll; scroll-snap-type:y proximity; scroll-padding-top:56px;}
-  .slide{min-height:100vh; scroll-snap-align:start; padding:74px 5vw 5vh; position:relative; display:flex; flex-direction:column; justify-content:center;}
+  .deck{height:100vh; height:100dvh; overflow-y:scroll; -webkit-overflow-scrolling:touch; scroll-snap-type:y proximity; scroll-padding-top:54px;}
+  .slide{min-height:100vh; min-height:100dvh; scroll-snap-align:start; padding:74px 5vw 5vh; position:relative; display:flex; flex-direction:column; justify-content:center;}
   .kicker{font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:700;}
   h1{font-size:clamp(2.4rem,6.5vw,5.2rem); line-height:.96; letter-spacing:-.03em; font-weight:800;}
   h2{font-size:clamp(1.5rem,3vw,2.4rem); line-height:1.04; letter-spacing:-.02em; font-weight:700; margin:.15em 0 .7em;}
@@ -103,11 +103,46 @@
   .check .dotok{background:#1a7f37;border-color:#1a7f37;}
 
   @media (max-width:880px){
-    .bento{grid-template-columns:repeat(6,1fr);}
-    .c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 6;}
+    .bento{grid-template-columns:repeat(2,1fr);}
+    .c3,.c4{grid-column:span 1;}
+    .c5,.c6,.c7,.c8,.c12{grid-column:span 2;}
     .mapwrap,.budget{grid-template-columns:1fr;} .flights{grid-template-columns:1fr;}
-    .hgrid{grid-template-columns:1fr 1fr;} .stats{grid-template-columns:1fr 1fr;}
-    .checks{grid-template-columns:1fr;}
+    .hgrid{grid-template-columns:1fr 1fr;} .stats{grid-template-columns:repeat(4,1fr);}
+    .checks{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .slide{justify-content:flex-start; padding:60px 14px 26px;}
+    h1{font-size:2.2rem;} h2{font-size:1.45rem; margin:.1em 0 .5em;}
+    .kicker{font-size:.63rem; letter-spacing:.15em;}
+    .lead{font-size:.94rem;}
+    .bento{gap:9px;}
+    .box{padding:.78rem .85rem; border-radius:14px;}
+    .box .lab{font-size:.61rem; letter-spacing:.08em; margin-bottom:.35rem;}
+    .big{font-size:1rem;}
+    ul.list li{font-size:.86rem; padding-left:1em;} .opt{font-size:.84rem;}
+    .leg,.kv{font-size:.82rem;} .kv .k{min-width:72px;}
+    .note{font-size:.8rem;}
+    .dhead{gap:9px 10px; margin-bottom:10px;}
+    .dnum{width:42px;height:42px;font-size:1.3rem;border-radius:12px;}
+    .dwhen{font-size:1rem;} .dwhen small{font-size:.7rem;} .droute{font-size:.9rem;}
+    .assign{margin-left:0; width:100%; order:4; gap:.4em;}
+    .stats{gap:7px; margin-top:1rem;}
+    .stat{padding:.6rem .55rem; border-radius:12px;} .stat b{font-size:1.2rem;} .stat span{font-size:.6rem;}
+    .hgrid{gap:8px;} .hcard{padding:.68rem .72rem; border-radius:13px; gap:.3rem;}
+    .hcard .pr{font-size:.95rem;} .hcard .o{font-size:.8rem;} .hcard .d{font-size:.88rem;}
+    .tag{font-size:.6rem; padding:.22em .5em;}
+    .pill{font-size:.78rem; padding:.4em .72em;} .cover-meta{gap:7px; margin-top:1.4rem;}
+    .ftime b{font-size:1.1rem;} .ftime span{font-size:.82rem;}
+    .total{padding:1.4rem;} .total .v{font-size:2.6rem;}
+    .bars{gap:.7rem;} .bar .top{font-size:.86rem;}
+    .checks{gap:8px;} .check{padding:.7rem .8rem; border-radius:12px;}
+    .check b{font-size:.88rem;} .check span{font-size:.78rem;}
+    .topnav{height:48px; padding:0 8px; gap:1px;}
+    .topnav .brand{font-size:.8rem; margin-right:6px;} .topnav a{font-size:.74rem; padding:.34em .5em;}
+    .topnav .sep{margin:0 4px;}
+    .deck{scroll-padding-top:48px;}
+    .mapwrap{gap:1rem;}
+    svg[viewBox="0 0 300 560"]{max-width:170px !important;}
   }
   @media print{.deck{height:auto;overflow:visible;} .slide{min-height:auto;page-break-after:always;padding-top:30px;} .topnav{display:none;}}
 </style>
