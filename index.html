@@ -1,588 +1,384 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portogallo '26 — Manuale operativo</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portogallo '26 — compagno di viaggio</title>
+<meta name="description" content="Itinerario, prenotazioni, auto e documenti del viaggio in Portogallo, 10-17 agosto 2026.">
+<meta name="theme-color" content="#0f6e56">
 <style>
-  :root{
-    --ink:#14181f; --paper:#F2EFE9; --muted:#6b7280; --soft:#8a8f99;
-    --blue:#1B5E9B; --teal:#0E8F8A; --terra:#D9633B; --gold:#B5832B; --rose:#B5476B;
-    --card:#ffffff; --line:rgba(20,24,31,.10);
-    --shadow:0 16px 44px -24px rgba(20,24,31,.35);
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; line-height:1.4;}
-  a{color:var(--blue); text-decoration:none;} a:hover{text-decoration:underline;}
-  .deck{height:100vh; height:100dvh; overflow-y:scroll; -webkit-overflow-scrolling:touch; scroll-snap-type:y proximity; scroll-padding-top:54px;}
-  .slide{min-height:100vh; min-height:100dvh; scroll-snap-align:start; padding:74px 5vw 5vh; position:relative; display:flex; flex-direction:column; justify-content:center;}
-  .kicker{font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:700;}
-  h1{font-size:clamp(2.4rem,6.5vw,5.2rem); line-height:.96; letter-spacing:-.03em; font-weight:800;}
-  h2{font-size:clamp(1.5rem,3vw,2.4rem); line-height:1.04; letter-spacing:-.02em; font-weight:700; margin:.15em 0 .7em;}
-  .lead{font-size:clamp(1rem,1.4vw,1.2rem); color:var(--muted); max-width:62ch;}
-
-  /* top nav */
-  .topnav{position:fixed; top:0; left:0; right:0; height:52px; z-index:60; display:flex; align-items:center; gap:2px;
-    padding:0 12px; background:rgba(242,239,233,.85); backdrop-filter:saturate(180%) blur(14px); -webkit-backdrop-filter:saturate(180%) blur(14px);
-    border-bottom:1px solid var(--line); overflow-x:auto; white-space:nowrap; scrollbar-width:none;}
-  .topnav::-webkit-scrollbar{display:none;}
-  .topnav .brand{font-weight:800; font-size:.9rem; margin-right:10px; flex:none;}
-  .topnav .brand span{color:var(--terra);}
-  .topnav a{font-size:.78rem; font-weight:700; color:var(--muted); padding:.4em .65em; border-radius:8px; flex:none;}
-  .topnav a:hover{color:var(--ink); text-decoration:none;}
-  .topnav a.active{background:var(--ink); color:#fff;}
-  .topnav .sep{width:1px; height:20px; background:var(--line); margin:0 6px; flex:none;}
-
-  .tag{font-size:.66rem; font-weight:800; letter-spacing:.05em; padding:.25em .6em; border-radius:6px; text-transform:uppercase; white-space:nowrap;}
-  .ok{background:#e3f3e8; color:#1a7f37;} .warn{background:#fbecc9; color:#8a5a00;} .todo{background:#fbe0df; color:#b42318;}
-  .neu{background:#e9ecf1; color:#475063;} .book{background:#1a7f37; color:#fff;}
-
-  .dhead{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:14px;}
-  .dnum{width:54px; height:54px; border-radius:15px; background:var(--accent); color:#fff; font-weight:800; font-size:1.7rem; display:grid; place-items:center; flex:none; box-shadow:var(--shadow);}
-  .dwhen{font-weight:800; font-size:1.15rem; letter-spacing:-.01em;}
-  .dwhen small{display:block; font-weight:600; font-size:.78rem; color:var(--muted); letter-spacing:.02em; text-transform:uppercase;}
-  .droute{font-weight:700; color:var(--accent); font-size:1.05rem;}
-  .assign{margin-left:auto; display:flex; align-items:center; gap:.5em; font-size:.85rem; font-weight:700;}
-  .assign .lab2{color:var(--muted); font-weight:600; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em;}
-
-  .bento{display:grid; grid-template-columns:repeat(12,1fr); gap:12px; grid-auto-rows:auto;}
-  .box{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:.95rem 1.1rem; box-shadow:0 10px 30px -22px rgba(20,24,31,.4); min-width:0;}
-  .box .lab{font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); font-weight:800; display:flex; align-items:center; gap:.5em; margin-bottom:.5rem;}
-  .big{font-size:1.15rem; font-weight:700; letter-spacing:-.01em;}
-  .c3{grid-column:span 3;} .c4{grid-column:span 4;} .c5{grid-column:span 5;}
-  .c6{grid-column:span 6;} .c7{grid-column:span 7;} .c8{grid-column:span 8;} .c12{grid-column:span 12;}
-  ul.list{list-style:none; display:flex; flex-direction:column; gap:.32rem;}
-  ul.list li{position:relative; padding-left:1.1em; font-size:.93rem;}
-  ul.list li::before{content:""; position:absolute; left:0; top:.5em; width:6px; height:6px; border-radius:50%; background:var(--accent);}
-  .leg{font-size:.9rem; display:flex; gap:.5rem; align-items:baseline; padding:.15rem 0; border-bottom:1px dashed var(--line);}
-  .leg b{flex:none;} .leg span{color:var(--muted); margin-left:auto;}
-  .kv{font-size:.88rem; display:flex; gap:.6rem; padding:.18rem 0; border-bottom:1px dashed var(--line);}
-  .kv .k{color:var(--muted); flex:none; min-width:92px; font-weight:600;}
-  .opt{font-size:.9rem; margin:.2rem 0;} .opt b{font-weight:700;}
-  .note{font-size:.84rem; color:var(--muted);}
-  .lk{font-size:.8rem; font-weight:600; display:inline-block; margin:.12rem .5rem .12rem 0; padding:.2em .55em; border:1px solid var(--line); border-radius:7px; background:#fafafa;}
-  .flag{display:inline-flex; align-items:center; gap:.4em; font-size:.84rem; font-weight:700; color:#b42318;}
-
-  .cover{background:radial-gradient(120% 90% at 88% 8%,rgba(216,99,59,.16),transparent 55%),radial-gradient(120% 90% at 5% 96%,rgba(27,94,155,.18),transparent 55%),linear-gradient(160deg,#fbfaf6,#ece8df);}
-  .cover-meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:1.8rem;}
-  .pill{display:inline-flex; align-items:center; gap:.5em; padding:.45em .9em; border-radius:999px; background:var(--card); border:1px solid var(--line); font-size:.85rem; font-weight:700; box-shadow:var(--shadow);}
-  .pill svg{width:1.1em;height:1.1em;}
-
-  .mapwrap{display:grid; grid-template-columns:300px 1fr; gap:4vw; align-items:center;}
-  .legend{display:flex; flex-direction:column; gap:.45rem;}
-  .legend .li{display:flex; align-items:center; gap:.7rem; font-weight:700; font-size:.98rem;}
-  .legend .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.78rem;font-weight:800;flex:none;}
-  .legend small{color:var(--muted); font-weight:500;}
-  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:1.4rem; max-width:680px;}
-  .stat{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1rem 1.1rem; box-shadow:var(--shadow);}
-  .stat b{display:block; font-size:1.9rem; letter-spacing:-.03em; line-height:1;} .stat span{color:var(--muted); font-size:.74rem; font-weight:700;}
-
-  .flights{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:.5rem;}
-  .ftime{display:flex; align-items:baseline; gap:.7rem; padding:.5rem 0; border-bottom:1px dashed var(--line);}
-  .ftime b{font-size:1.25rem;} .ftime span{color:var(--muted); font-size:.9rem;}
-
-  .hgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
-  .hcard{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:.9rem 1rem; box-shadow:0 10px 30px -22px rgba(20,24,31,.4); display:flex; flex-direction:column; gap:.4rem;}
-  .hcard .d{font-weight:800; font-size:.95rem;} .hcard .d small{color:var(--muted); font-weight:600;}
-  .hcard .o{font-size:.86rem;} .hcard .pr{font-weight:800; font-size:1.05rem;} .hcard .row2{display:flex; gap:.4rem; flex-wrap:wrap; margin-top:auto;}
-
-  .budget{display:grid; grid-template-columns:.85fr 1.15fr; gap:4vw; align-items:center;}
-  .total{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:1.8rem; box-shadow:var(--shadow); text-align:center;}
-  .total .v{font-size:clamp(3rem,6vw,4.6rem); font-weight:800; letter-spacing:-.04em; color:var(--blue); line-height:1;}
-  .total .v span{font-size:.5em; vertical-align:.35em; color:var(--muted);}
-  .bars{display:flex; flex-direction:column; gap:.8rem;}
-  .bar .top{display:flex; justify-content:space-between; font-weight:700; font-size:.92rem; margin-bottom:.3rem;}
-  .track{height:12px; border-radius:999px; background:rgba(20,24,31,.08); overflow:hidden;}
-  .fill{height:100%; border-radius:999px;}
-
-  .checks{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:.5rem;}
-  .check{display:flex; gap:.7rem; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:.85rem 1rem; box-shadow:0 10px 30px -22px rgba(20,24,31,.4);}
-  .check b{display:block; font-size:.95rem;} .check span{color:var(--muted); font-size:.82rem;}
-  .check .dot{width:20px;height:20px;border-radius:6px;border:2px solid var(--teal); flex:none; margin-top:.1rem;}
-  .check .dotok{background:#1a7f37;border-color:#1a7f37;}
-
-  @media (max-width:880px){
-    .bento{grid-template-columns:repeat(2,1fr);}
-    .c3,.c4{grid-column:span 1;}
-    .c5,.c6,.c7,.c8,.c12{grid-column:span 2;}
-    .mapwrap,.budget{grid-template-columns:1fr;} .flights{grid-template-columns:1fr;}
-    .hgrid{grid-template-columns:1fr 1fr;} .stats{grid-template-columns:repeat(4,1fr);}
-    .checks{grid-template-columns:1fr 1fr;}
-  }
-  @media (max-width:560px){
-    .slide{justify-content:flex-start; padding:60px 14px 26px;}
-    h1{font-size:2.2rem;} h2{font-size:1.45rem; margin:.1em 0 .5em;}
-    .kicker{font-size:.63rem; letter-spacing:.15em;}
-    .lead{font-size:.94rem;}
-    .bento{gap:9px;}
-    .box{padding:.78rem .85rem; border-radius:14px;}
-    .box .lab{font-size:.61rem; letter-spacing:.08em; margin-bottom:.35rem;}
-    .big{font-size:1rem;}
-    ul.list li{font-size:.86rem; padding-left:1em;} .opt{font-size:.84rem;}
-    .leg,.kv{font-size:.82rem;} .kv .k{min-width:72px;}
-    .note{font-size:.8rem;}
-    .dhead{gap:9px 10px; margin-bottom:10px;}
-    .dnum{width:42px;height:42px;font-size:1.3rem;border-radius:12px;}
-    .dwhen{font-size:1rem;} .dwhen small{font-size:.7rem;} .droute{font-size:.9rem;}
-    .assign{margin-left:0; width:100%; order:4; gap:.4em;}
-    .stats{gap:7px; margin-top:1rem;}
-    .stat{padding:.6rem .55rem; border-radius:12px;} .stat b{font-size:1.2rem;} .stat span{font-size:.6rem;}
-    .hgrid{gap:8px;} .hcard{padding:.68rem .72rem; border-radius:13px; gap:.3rem;}
-    .hcard .pr{font-size:.95rem;} .hcard .o{font-size:.8rem;} .hcard .d{font-size:.88rem;}
-    .tag{font-size:.6rem; padding:.22em .5em;}
-    .pill{font-size:.78rem; padding:.4em .72em;} .cover-meta{gap:7px; margin-top:1.4rem;}
-    .ftime b{font-size:1.1rem;} .ftime span{font-size:.82rem;}
-    .total{padding:1.4rem;} .total .v{font-size:2.6rem;}
-    .bars{gap:.7rem;} .bar .top{font-size:.86rem;}
-    .checks{gap:8px;} .check{padding:.7rem .8rem; border-radius:12px;}
-    .check b{font-size:.88rem;} .check span{font-size:.78rem;}
-    .topnav{height:48px; padding:0 8px; gap:1px;}
-    .topnav .brand{font-size:.8rem; margin-right:6px;} .topnav a{font-size:.74rem; padding:.34em .5em;}
-    .topnav .sep{margin:0 4px;}
-    .deck{scroll-padding-top:48px;}
-    .mapwrap{gap:1rem;}
-    svg[viewBox="0 0 300 560"]{max-width:170px !important;}
-  }
-  @media print{.deck{height:auto;overflow:visible;} .slide{min-height:auto;page-break-after:always;padding-top:30px;} .topnav{display:none;}}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#faf9f6;--card:#fff;--ink:#1c1c1a;--mut:#5f5e5a;--dim:#888780;
+--line:#e4e2da;--acc:#0f6e56;--accbg:#e1f5ee;--warn:#854f0b;--warnbg:#faeeda;
+--dang:#a32d2d;--dangbg:#fcebeb;--r:10px;
+--fs:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+--bg:#161614;--card:#212120;--ink:#f2f1ec;--mut:#a8a69e;--dim:#8a8882;
+--line:#33322f;--acc:#5dcaa5;--accbg:#0f3b30;--warn:#fac775;--warnbg:#3d2a08;
+--dang:#f09595;--dangbg:#3d1414;}}
+body{background:var(--bg);color:var(--ink);font-family:var(--fs);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 72px}
+a{color:var(--acc)}
+h1{font-size:26px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:19px;font-weight:600;margin:0 0 4px}
+h3{font-size:16px;font-weight:600}
+.head{padding:22px 0 14px}
+.sub{color:var(--mut);font-size:14px}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+nav a{display:inline-block;padding:6px 11px;margin-right:5px;border:1px solid var(--line);border-radius:999px;font-size:13px;text-decoration:none;color:var(--ink);background:var(--card)}
+nav a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){nav a.on{color:#08211b}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.day{scroll-margin-top:58px}
+.dayhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.gx{font-size:13px;font-weight:600;color:#fff;background:var(--acc);border-radius:6px;padding:2px 8px}
+@media (prefers-color-scheme:dark){.gx{color:#08211b}}
+.date{font-size:13px;color:var(--dim)}
+.who{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-left:auto}
+ul{margin:8px 0 0 18px}li{margin:3px 0}
+.k{display:flex;gap:10px;font-size:14px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.k:last-child{border:0}
+.k b{flex:0 0 116px;font-weight:500;color:var(--mut)}
+.stay{background:var(--accbg);border:1px solid transparent;border-radius:8px;padding:12px;margin-top:12px}
+.stay h3{font-size:15px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--card);color:var(--mut);margin:4px 4px 0 0;border:1px solid var(--line)}
+.tag.ok{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media (prefers-color-scheme:dark){.tag.ok{color:#08211b}}
+.tag.no{background:var(--dangbg);color:var(--dang);border-color:transparent}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-block;font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){.btn.p{color:#08211b}}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:10px}
+.dang{background:var(--dangbg);color:var(--dang);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.mini{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;background:var(--card)}
+.mini b{display:block;font-size:18px;font-weight:600}
+code{font-size:13px;background:var(--bg);padding:1px 5px;border-radius:4px;border:1px solid var(--line);word-break:break-all}
+footer{color:var(--dim);font-size:13px;text-align:center;padding:26px 0}
+.now{outline:2px solid var(--acc);outline-offset:3px}
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<nav class="topnav" id="topnav">
-  <span class="brand">Portogallo <span>'26</span></span>
-  <a href="#s1">Mappa</a>
-  <a href="#s2">Voli</a>
-  <span class="sep"></span>
-  <a href="#s3">G1</a><a href="#s4">G2</a><a href="#s5">G3</a><a href="#s6">G4</a><a href="#s7">G5</a><a href="#s8">G6</a><a href="#s9">G7</a><a href="#s10">G8</a>
-  <span class="sep"></span>
-  <a href="#s11">Auto</a><a href="#s12">Hotel</a><a href="#s13">Budget</a><a href="#s14">To-do</a>
+<header class="head">
+<h1>Portogallo '26</h1>
+<p class="sub">Compagno di viaggio · 10–17 agosto 2026 · 8 persone · Porto → Lisbona · 2 auto<br>Aggiornato 9 agosto 2026 sui voucher confermati.</p>
+</header>
+
+<nav id="nav">
+<a href="#g1">G1</a><a href="#g2">G2</a><a href="#g3">G3</a><a href="#g4">G4</a><a href="#g5">G5</a><a href="#g6">G6</a><a href="#g7">G7</a><a href="#g8">G8</a><a href="#auto">Auto</a><a href="#notti">Notti</a><a href="#docs">Documenti</a><a href="#soldi">Soldi</a><a href="#aperto">Da fare</a>
 </nav>
 
-<div class="deck" id="deck">
+<section class="card">
+<h2>Numeri utili</h2>
+<div class="btns">
+<a class="btn p" href="tel:112">Emergenze 112</a>
+<a class="btn" href="tel:+351222076408">Goldcar</a>
+<a class="btn" href="tel:+351256934500">Green Motion</a>
+<a class="btn" href="tel:+351916034473">Quinta dos Padrinhos</a>
+<a class="btn" href="tel:+351262782153">Residência Aviz</a>
+</div>
+</section>
 
-  <!-- COVER -->
-  <section class="slide cover" id="s0">
-    <div class="kicker">Roadtrip · 10–17 Agosto 2026 · aggiornato 03/07</div>
-    <h1>Portogallo '26</h1>
-    <p class="lead" style="margin-top:.8rem">Manuale operativo del viaggio: itinerario, alloggi, auto e decisioni del gruppo. Porto → Lisbona, 8 persone, 2 macchine a noleggio.</p>
-    <div class="cover-meta">
-      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.7-7-11a7 7 0 0114 0c0 5.3-7 11-7 11z"/><circle cx="12" cy="10" r="2.3"/></svg> Porto → Lisbona</span>
-      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0114 0"/></svg> 8 viaggiatori</span>
-      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg> 8 giorni · 7 notti</span>
-      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l1-5h12l1 5M5 13h14v4H5zM7 17v2M17 17v2"/></svg> 2 auto prenotate</span>
-    </div>
-  </section>
+<section class="card">
+<h2>Voli</h2>
+<table>
+<tr><th>Arrivo Porto (OPO)</th><th>Lun 10/08</th></tr>
+<tr><td>08:15</td><td>Alessia · Riccardo Liao · Clarissa · Raffaele · Rachele · Carlotta</td></tr>
+<tr><td>12:40</td><td>Riccardo · Lucrezia</td></tr>
+<tr><th>Partenza Lisbona (LIS)</th><th>Lun 17/08</th></tr>
+<tr><td>16:55</td><td>Riccardo · Lucrezia</td></tr>
+<tr><td>18:35</td><td>Rachele · Alessia · Riccardo Liao · Carlotta · Raffaele · Clarissa</td></tr>
+</table>
+<p class="sub" style="margin-top:8px">Unico numero di volo presente nei documenti: FR1386 (sul voucher Goldcar). Aeroporto Francisco Sá Carneiro → centro con metro linea E (viola), circa 30 min.</p>
+</section>
 
-  <!-- MAP -->
-  <section class="slide" id="s1">
-    <div class="kicker">Itinerario · aggiornato</div>
-    <h2>Tappe e percorso</h2>
-    <div class="mapwrap">
-      <svg viewBox="0 0 300 560" style="width:100%;max-width:280px;filter:drop-shadow(0 20px 34px rgba(20,24,31,.18))">
-        <path d="M95 40 C120 32,150 30,205 34 C222 60,215 95,232 120 C245 150,222 175,235 210 C248 250,222 285,238 320 C250 360,228 395,245 440 C252 470,250 495,248 505 L100 512 C92 505,96 495,92 480 C86 450,100 420,90 390 C82 355,98 330,86 300 C78 270,96 245,84 215 C76 185,96 160,86 130 C80 100,92 70,95 40 Z" fill="#fff" stroke="#dcd6ca" stroke-width="2"/>
-        <polyline points="100,118 165,128 86,258 150,495 95,312" fill="none" stroke="#1B5E9B" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".75"/>
-        <line x1="95" y1="312" x2="72" y2="306" stroke="#0E8F8A" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
-        <g font-family="-apple-system,sans-serif" font-weight="800" font-size="11" fill="#fff" text-anchor="middle">
-          <circle cx="100" cy="118" r="11" fill="#1B5E9B"/><text x="100" y="122">1</text>
-          <circle cx="165" cy="128" r="11" fill="#B5832B"/><text x="165" y="132">2</text>
-          <circle cx="86" cy="258" r="11" fill="#0E8F8A"/><text x="86" y="262">3</text>
-          <circle cx="150" cy="495" r="11" fill="#D9633B"/><text x="150" y="499">4</text>
-          <circle cx="95" cy="312" r="11" fill="#B5476B"/><text x="95" y="316">5</text>
-          <circle cx="72" cy="306" r="8" fill="#0E8F8A"/>
-        </g>
-      </svg>
-      <div>
-        <div class="legend">
-          <div class="li"><span class="n" style="background:#1B5E9B">1</span> Porto <small>· G1 · arrivo + città</small></div>
-          <div class="li"><span class="n" style="background:#B5832B">2</span> Valle del Douro <small>· G2 · Lamego, Peso da Régua, villa</small></div>
-          <div class="li"><span class="n" style="background:#0E8F8A">3</span> Peniche <small>· G3 · via Passadiços do Paiva</small></div>
-          <div class="li"><span class="n" style="background:#D9633B">4</span> Algarve · Ferragudo <small>· G4–G5 · 2 notti (vicino Benagil)</small></div>
-          <div class="li"><span class="n" style="background:#B5476B">5</span> Lisbona <small>· G6–G7 · 2 notti</small></div>
-          <div class="li"><span class="n" style="background:#0E8F8A;width:18px;height:18px"></span> Gita da Lisbona (Cabo da Roca / Arrábida) <small>· da decidere</small></div>
-        </div>
-        <div class="stats">
-          <div class="stat"><b>~1.200</b><span>KM IN AUTO</span></div>
-          <div class="stat"><b>5</b><span>TAPPE</span></div>
-          <div class="stat"><b>8</b><span>GIORNI</span></div>
-          <div class="stat"><b>2</b><span>MACCHINE</span></div>
-        </div>
-        <p class="note" style="margin-top:.8rem"><b>Cambio dalla call:</b> via la rotta Milfontes/Sagres. Sintra è a nord di Lisbona → 2 notti al sud (Algarve, casa a Ferragudo).</p>
-      </div>
-    </div>
-  </section>
+<section class="grid">
+<div class="mini"><b>7</b>notti, tutte prenotate</div>
+<div class="mini"><b>5</b>strutture</div>
+<div class="mini"><b>2</b>auto, 2 compagnie</div>
+<div class="mini"><b>0</b>attività prenotate</div>
+</section>
 
-  <!-- FLIGHTS -->
-  <section class="slide" id="s2">
-    <div class="kicker">Voli</div>
-    <h2>Arrivi e partenze</h2>
-    <div class="flights">
-      <div class="box">
-        <div class="lab">Arrivo · Lun 10/08 · Porto (OPO)</div>
-        <div class="ftime"><b>08:15</b><span>Alessia · Riccardo Liao · Clarissa · Raffaele · Rachele · Carlotta</span></div>
-        <div class="ftime"><b>12:40</b><span>Riccardo · Lucrezia</span></div>
-        <p class="note" style="margin-top:.6rem">Aeroporto Francisco Sá Carneiro → centro con Metro Linea E (viola), ~30 min. Ritiro auto in aeroporto (vedi pagina Auto). Ric &amp; Lu (12:40): metro fino all'hotel, poi pranzo insieme.</p>
-      </div>
-      <div class="box">
-        <div class="lab">Partenza · Lun 17/08 · Lisbona (LIS)</div>
-        <div class="ftime"><b>16:55</b><span>Riccardo · Lucrezia</span></div>
-        <div class="ftime"><b>18:35</b><span>Rachele · Alessia · Riccardo Liao · Carlotta · Raffaele · Clarissa</span></div>
-        <p class="note" style="margin-top:.6rem">Auto da riconsegnare entro le 14:00 · all'aeroporto entro le ~15:00.</p>
-      </div>
-    </div>
-  </section>
+<section class="card day" id="g1">
+<div class="dayhead"><span class="gx">G1</span><h2>Porto</h2><span class="date">lun 10/08</span><span class="who">Clarissa · macchine</span></div>
+<div class="k"><b>Tratta</b><span>Aeroporto di Porto → Porto</span></div>
+<div class="k"><b>Guida</b><span>Solo aeroporto → centro. Porto si gira a piedi.</span></div>
+<div class="k"><b>Auto</b><span>Entrambe si ritirano in aeroporto. Green Motion prenotata per le 14:00.</span></div>
+<h3 style="margin-top:12px">Cosa facciamo</h3>
+<ul>
+<li>09:00 in hotel, 09:30 inizio visita</li>
+<li>São Bento → Torre dos Clérigos → Livraria Lello → Ribeira per pranzo → Ponte Dom Luís I → Jardim do Morro per il tramonto</li>
+<li>Ric e Lu (12:40) metro fino all'hotel, poi pranzo tutti insieme</li>
+<li>Cibo tipico segnalato: francesinha (pesantissima, meglio dividerne una in 3-4), bacalhau, polpo alla griglia, arroz de marisco</li>
+</ul>
+<div class="stay">
+<h3>Souto Apartments · Porto</h3>
+<p class="sub">1 notte, 10→11 agosto · 2 appartamenti · 8 persone</p>
+<div class="k"><b>Prezzo</b><span>285 €</span></div>
+<div class="k"><b>Prenotata da</b><span>Clarissa · pagata il 25/07</span></div>
+<span class="tag ok">pagata</span><span class="tag">parcheggio</span>
+</div>
+<p class="sub" style="margin-top:10px">L'Apartamento Formosa (272 €) è saltato per overbooking ed è stato sostituito da Souto Apartments.</p>
+</section>
 
-  <!-- G1 -->
-  <section class="slide" id="s3" style="--accent:#1B5E9B">
-    <div class="dhead">
-      <div class="dnum">1</div>
-      <div class="dwhen">Lun 10/08<small>Giorno 1</small></div>
-      <div class="droute">Aeroporto Porto → Porto</div>
-      <div class="assign"><span class="lab2">Assegnato a</span> Clarissa <span class="tag neu">macchine</span></div>
-    </div>
-    <div class="bento">
-      <div class="box c3"><div class="lab">Partenza</div><div class="big">Aeroporto di Porto</div><div class="note">Francisco Sá Carneiro</div></div>
-      <div class="box c3"><div class="lab">Fine</div><div class="big">Porto</div></div>
-      <div class="box c6"><div class="lab">Viaggio</div><div class="leg"><b>Aeroporto → centro</b><span>Metro Linea E (viola) · ~30 min</span></div><div class="note" style="margin-top:.4rem">Ritiro 2 auto in aeroporto (pickup ~14:00). Porto si gira a piedi.</div></div>
+<section class="card day" id="g2">
+<div class="dayhead"><span class="gx">G2</span><h2>Porto → Valle del Douro</h2><span class="date">mar 11/08</span><span class="who">Alessia</span></div>
+<div class="k"><b>Tratta</b><span>Porto → Lamego / Peso da Régua</span></div>
+<div class="k"><b>Guida</b><span>circa 1h10 · 110 km</span></div>
+<div class="k"><b>Ritmo</b><span>Mattina ancora a Porto, partenza dopo pranzo.</span></div>
+<h3 style="margin-top:12px">Cosa facciamo</h3>
+<ul>
+<li>Tappa a Lamego</li>
+<li>Peso da Régua sul fiume: aperitivi e degustazioni</li>
+<li>Spesa per cucinare al barbecue</li>
+<li>Spiaggia segnalata da valutare, scritta "Aveniero" (dal TikTok di Gemma), eventualmente in mattinata</li>
+</ul>
+<p class="sub" style="margin-top:8px"><a href="https://www.getyourguide.com/it-it/porto-l151/da-porto-valle-del-douro-con-tour-in-barca-degustazione-di-vini-e-pranzo-t73660/">GetYourGuide · tour Douro (riferimento, non prenotato)</a></p>
+<div class="stay">
+<h3>Quinta dos Padrinhos · Cambres, Lamego</h3>
+<p class="sub">1 notte, 11→12 agosto · 4 unità · 8 adulti</p>
+<div class="k"><b>Prezzo</b><span>504 € · colazione inclusa</span></div>
+<div class="k"><b>Conferma</b><span><code>5196.134.025</code> · PIN <code>2525</code></span></div>
+<div class="k"><b>Indirizzo</b><span>Rua de Quintião, Quinta dos Padrinhos 211, Cambres, 5100-417 Lamego</span></div>
+<div class="k"><b>Check-in</b><span>14:00–20:00 · check-out 07:00–11:00</span></div>
+<span class="tag ok">confermata</span><span class="tag">parcheggio privato gratuito</span><span class="tag">colazione inclusa</span>
+<div class="btns">
+<a class="btn" href="tel:+351916034473">Chiama</a>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=41.132467,-7.794983">Mappa</a>
+<a class="btn" href="docs/booking-quinta-dos-padrinhos-douro.pdf">Voucher PDF</a>
+</div>
+</div>
+<div class="warn">Chiedono di comunicare in anticipo l'orario di arrivo.</div>
+</section>
 
-      <div class="box c7"><div class="lab">Cosa facciamo</div>
-        <ul class="list">
-          <li>09:00 in hotel · poi giro di Porto a piedi</li>
-          <li>São Bento → Torre dos Clérigos → Livraria Lello → Ribeira (pranzo) → Ponte Dom Luís I → Jardim do Morro (tramonto)</li>
-          <li>Mappa Google con i posti consigliati da Gemma (da condividere)</li>
-        </ul>
-      </div>
-      <div class="box c5"><div class="lab">Dove dormiamo</div>
-        <div class="opt"><b>Souto Apartments</b>, Porto · 1 notte (10→11)</div>
-        <div class="opt big" style="color:var(--blue)">261 €</div>
-        <div class="opt">2 camere (8 persone) · parcheggio · cancellazione gratuita</div>
-        <div style="margin-top:.3rem"><span class="tag warn">In prenotazione (Clarissa)</span></div>
-        <div class="note" style="margin-top:.3rem">L'Appartamento Formosa (272€) è saltato per overbooking → sostituito con Souto Apartments.</div>
-      </div>
+<section class="card day" id="g3">
+<div class="dayhead"><span class="gx">G3</span><h2>Douro → Paiva → Peniche</h2><span class="date">mer 12/08</span><span class="who">Carlotta</span></div>
+<div class="k"><b>Tratta</b><span>Régua → Passadiços do Paiva → Peniche</span></div>
+<div class="k"><b>Guida</b><span>1h30 + 3h · totale circa 3h30</span></div>
+<div class="k"><b>Ritmo</b><span>Partenza con calma 9:30–10, arrivo a Peniche per cena.</span></div>
+<h3 style="margin-top:12px">Passadiços do Paiva</h3>
+<div class="k"><b>Passerelle</b><span>Areinho / Espiunca · 8.700 m lineari · media 2h30 · difficoltà difficile · 2 €</span></div>
+<div class="k"><b>Ponte 516</b><span>Areinho / Alvarenga · 516 m · media 1h · difficoltà media · 2 €</span></div>
+<div class="k"><b>Biglietti</b><span>Da comprare in anticipo sul sito ufficiale. All'ultimo controllo agosto non era ancora prenotabile. GetYourGuide scartato a 108 €.</span></div>
+<div class="k"><b>Ingressi</b><span>Circa mezz'ora d'auto da Arouca</span></div>
+<div class="btns"><a class="btn p" href="https://www.passadicosdopaiva.pt/">Sito ufficiale biglietti</a></div>
+<div class="warn">Da maggio a settembre, con la visita al ponte delle 18:30 bisogna fare le passerelle prima del ponte.<br>Segnalazione di Clarissa: 8 km di scale più 3 ore di guida può essere troppo, valutare il ritmo.</div>
+<div class="stay">
+<h3>Residência Aviz · Peniche</h3>
+<p class="sub">1 notte, 12→13 agosto · 3 camere (2 triple + 1 matrimoniale) · 8 adulti</p>
+<div class="k"><b>Prezzo</b><span>292 € · nessun pasto incluso</span></div>
+<div class="k"><b>Conferma</b><span><code>5843.091.393</code> · PIN <code>3114</code></span></div>
+<div class="k"><b>Indirizzo</b><span>Praça Jacob Rodrigues Pereira 2, 2520-249 Peniche</span></div>
+<div class="k"><b>Check-in</b><span>15:30–21:00 · check-out 09:30–11:00</span></div>
+<span class="tag ok">confermata</span><span class="tag no">parcheggio non disponibile</span>
+<div class="btns">
+<a class="btn" href="tel:+351262782153">Chiama</a>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=39.358517,-9.379450">Mappa</a>
+<a class="btn" href="docs/booking-residencia-aviz-peniche.pdf">Voucher PDF</a>
+</div>
+</div>
+<div class="dang">La struttura non ha parcheggio, e arriviamo con due macchine.</div>
+</section>
 
-      <div class="box c12"><div class="lab">Note</div>
-        <div class="opt"><b>Cibo tipico:</b> Francesinha (pesantissima — meglio dividerne una in 3-4), Bacalhau, polpo alla griglia, Arroz de Marisco.</div>
-        <div class="opt" style="margin-top:.2rem"><b>Auto:</b> entrambe prenotate (Goldcar + Green Motion) — dettagli completi nella <a href="#s11">pagina Auto</a>.</div>
-      </div>
-    </div>
-  </section>
+<section class="card day" id="g4">
+<div class="dayhead"><span class="gx">G4</span><h2>Peniche → Algarve</h2><span class="date">gio 13/08</span><span class="who">da assegnare</span></div>
+<div class="k"><b>Tratta</b><span>Peniche → Ferragudo</span></div>
+<div class="k"><b>Guida</b><span>circa 3h30 · partenza verso le 16:00, arrivo verso le 19:30</span></div>
+<div class="k"><b>Rotta</b><span>Si bypassa Lisbona, si vede alla fine. Sintra tolta: è a nord, fuori strada.</span></div>
+<h3 style="margin-top:12px">Cosa facciamo</h3>
+<ul>
+<li>Mattina: mare e surf a Peniche, con calma</li>
+<li>Opzione presente nel doc: motoscafo per l'arcipelago di Berlengas</li>
+<li>Verso le 16:00 partenza per il sud, cena all'arrivo</li>
+</ul>
+<p class="sub" style="margin-top:8px"><a href="https://www.getyourguide.com/it-it/peniche-l1560/peniche-lezioni-di-surf-con-istruttore-certificato-t1037523/">GetYourGuide · surf Peniche (riferimento, non prenotato)</a></p>
+<div class="stay">
+<h3>Sol de Ferragudo · Ferragudo</h3>
+<p class="sub">2 notti, 13→15 agosto · 8 ospiti · stesso posto per G4 e G5</p>
+<div class="k"><b>Prezzo</b><span>828,28 € · già pagati</span></div>
+<div class="k"><b>Conferma</b><span>Airbnb <code>HM8TSA22PT</code></span></div>
+<div class="k"><b>Zona</b><span>Ferragudo, distretto di Faro 8400, di fronte a Portimão</span></div>
+<div class="k"><b>Check-in</b><span>gio 13/08 dalle 15:00 · check-out sab 15/08 alle 11:00</span></div>
+<div class="k"><b>Regole</b><span>Massimo 8 ospiti · niente animali · niente feste · l'host accoglie di persona</span></div>
+<span class="tag ok">pagata</span><span class="tag no">non rimborsabile</span>
+<div class="btns">
+<a class="btn" href="https://www.airbnb.it/trips/v1/1713783409786621456/ro/RESERVATION2_CHECKIN/HM8TSA22PT">Apri su Airbnb</a>
+<a class="btn" href="docs/airbnb-sol-de-ferragudo.pdf">Riepilogo PDF</a>
+</div>
+</div>
+<div class="warn">Nessun responsabile assegnato per questa giornata.</div>
+</section>
 
-  <!-- G2 -->
-  <section class="slide" id="s4" style="--accent:#B5832B">
-    <div class="dhead">
-      <div class="dnum">2</div>
-      <div class="dwhen">Mar 11/08<small>Giorno 2</small></div>
-      <div class="droute">Porto → Valle del Douro</div>
-      <div class="assign"><span class="lab2">Assegnato a</span> Alessia</div>
-    </div>
-    <div class="bento">
-      <div class="box c3"><div class="lab">Partenza</div><div class="big">Porto</div></div>
-      <div class="box c3"><div class="lab">Fine</div><div class="big">Valle del Douro</div><div class="note">Lamego · Peso da Régua</div></div>
-      <div class="box c6"><div class="lab">Viaggio</div><div class="leg"><b>Porto → Douro</b><span>~1h10 · 110 km</span></div><div class="note" style="margin-top:.3rem">Mattina ancora a Porto, partenza dopo pranzo.</div></div>
+<section class="card day" id="g5">
+<div class="dayhead"><span class="gx">G5</span><h2>Algarve · grotte e kayak</h2><span class="date">ven 14/08</span><span class="who">da assegnare</span></div>
+<div class="k"><b>Base</b><span>Ferragudo, spostamenti locali di 20–30 min</span></div>
+<div class="k"><b>Zona</b><span>Benagil · Marinha · Carvoeiro (Algar Seco)</span></div>
+<h3 style="margin-top:12px">Cosa facciamo</h3>
+<ul>
+<li>Giornata intera di grotte e kayak in mare</li>
+<li>Fai-da-te con l'auto. Il trekking GetYourGuide da 60 € a persona è stato scartato.</li>
+<li>Niente Faro, niente Albufeira</li>
+</ul>
+<p class="sub" style="margin-top:8px"><a href="https://www.getyourguide.com/it-it/faro-l1238/da-faro-benagil-marinha-7-valli-algar-seco-avventura-t695100/">GetYourGuide · Benagil (riferimento, scartato)</a></p>
+<div class="stay">
+<h3>Sol de Ferragudo · seconda notte</h3>
+<p class="sub">Stesso posto del G4, niente da fare.</p>
+<span class="tag ok">pagata</span>
+</div>
+<div class="warn">Nessun responsabile assegnato per questa giornata.</div>
+</section>
 
-      <div class="box c7"><div class="lab">Cosa facciamo</div>
-        <ul class="list">
-          <li>Tappa a Lamego</li>
-          <li>Peso da Régua (sul fiume): aperitivi e degustazioni — tanti posti tipici, es. cantina-bar con tavolo comune</li>
-          <li>Spesa per cucinare al barbecue</li>
-          <li>Poi su alla villa per la notte</li>
-        </ul>
-        <div style="margin-top:.3rem"><a class="lk" href="https://www.getyourguide.com/it-it/porto-l151/da-porto-valle-del-douro-con-tour-in-barca-degustazione-di-vini-e-pranzo-t73660/" target="_blank">GetYourGuide · tour Douro (rif.)</a></div>
-      </div>
-      <div class="box c5"><div class="lab">Dove dormiamo</div>
-        <div class="opt"><b>Villa Douro</b> (Airbnb) · 1 notte (11→12)</div>
-        <div class="opt big" style="color:var(--gold)">364 €</div>
-        <div class="opt">Piscina acqua salata 24h, parco con BBQ, enorme. Proprietari nella depandance.</div>
-        <div style="margin-top:.3rem"><span class="tag warn">Scelta · da prenotare</span></div>
-        <div class="note" style="margin-top:.3rem">Cancellazione gratuita entro il 6 ago.</div>
-      </div>
+<section class="card day" id="g6">
+<div class="dayhead"><span class="gx">G6</span><h2>Algarve → Lisbona</h2><span class="date">sab 15/08</span><span class="who">Rachele</span></div>
+<div class="k"><b>Tratta</b><span>Ferragudo → Lisbona</span></div>
+<div class="k"><b>Guida</b><span>circa 2h30</span></div>
+<h3 style="margin-top:12px">Cosa facciamo</h3>
+<ul>
+<li>Partenza in mattinata. Pomeriggio giro città: chiese, piazze, fontane, da nord a sud. Ci si può dividere, mercato o museo.</li>
+<li>LX Factory · Feira da Ladra</li>
+<li>Cena: Chapitô à Mesa, segnato da prenotare al più presto. <b>Non è prenotato.</b></li>
+<li>Anche: Tapa Bucho Gastrobar · Boavista Social Club</li>
+<li>Pastéis de nata: Castro · Manteigaria · Pastéis de Belém</li>
+</ul>
+<div class="stay">
+<h3>Comfortable Town House in Quiet Area by LovelyStay · Lisbona</h3>
+<p class="sub">2 notti, 15→17 agosto · circa 20 min a piedi dall'Alfama</p>
+<div class="k"><b>Prezzo</b><span>738 € per due notti</span></div>
+<div class="k"><b>Prenotata da</b><span>Clarissa</span></div>
+<span class="tag ok">prenotata</span>
+</div>
+<p class="sub" style="margin-top:10px">Scartati: il convento (divisi maschi e femmine, coprifuoco 21:30) e il Tandem Palácio Alfama.</p>
+</section>
 
-      <div class="box c12"><div class="lab">Note</div>
-        <div class="opt"><span class="flag">⚠ "Ritiro macchine" del doc è SUPERATO</span> — auto al G1 in aeroporto.</div>
-        <div class="opt" style="margin-top:.2rem"><b>Spiaggia da valutare:</b> "Aveniero" (Gemma: tra le più belle, paesino di pescatori con casette colorate) — eventualmente la mattina del G2.</div>
-      </div>
-    </div>
-  </section>
+<section class="card day" id="g7">
+<div class="dayhead"><span class="gx">G7</span><h2>Lisbona + gita</h2><span class="date">dom 16/08</span><span class="who">Riccardo</span></div>
+<div class="k"><b>Guida</b><span>circa 45 min a tratta, in entrambe le opzioni</span></div>
+<div class="dang"><b>Non deciso.</b> Le due opzioni sono ancora sul tavolo.</div>
+<h3 style="margin-top:12px">Opzione A · Cabo da Roca</h3>
+<ul><li>Scogliere e castello</li><li>Praia da Ursa a 5 minuti</li></ul>
+<h3 style="margin-top:10px">Opzione B · Parque Natural da Arrábida</h3>
+<ul><li>Praia de Galápos</li><li>Eventualmente Cova da Mijona</li></ul>
+<p class="sub" style="margin-top:8px">Nel file è segnato che qui si potrebbe recuperare Sintra, dato che è vicina a Lisbona.</p>
+<div class="stay"><h3>Lisbona · seconda notte</h3><p class="sub">Stessa casa del G6.</p><span class="tag ok">prenotata</span></div>
+</section>
 
-  <!-- G3 -->
-  <section class="slide" id="s5" style="--accent:#0E8F8A">
-    <div class="dhead">
-      <div class="dnum">3</div>
-      <div class="dwhen">Mer 12/08<small>Giorno 3</small></div>
-      <div class="droute">Douro → Paiva → Peniche</div>
-      <div class="assign"><span class="lab2">Assegnato a</span> Carlotta</div>
-    </div>
-    <div class="bento">
-      <div class="box c3"><div class="lab">Partenza</div><div class="big">Valle del Douro</div></div>
-      <div class="box c3"><div class="lab">Fine</div><div class="big">Peniche</div></div>
-      <div class="box c6"><div class="lab">Viaggio</div>
-        <div class="leg"><b>Régua → Passadiços do Paiva</b><span>~1h30</span></div>
-        <div class="leg"><b>Paiva → Peniche</b><span>~3h</span></div>
-        <div class="note" style="margin-top:.3rem">Partenza con calma (9:30–10), si arriva a Peniche per cena.</div>
-      </div>
+<section class="card day" id="g8">
+<div class="dayhead"><span class="gx">G8</span><h2>Lisbona e partenze</h2><span class="date">lun 17/08</span><span class="who">Riccardo</span></div>
+<h3>Cosa facciamo</h3>
+<ul>
+<li>Check-out e ultimo giro per Lisbona</li>
+<li>Riconsegna delle due auto</li>
+<li>In aeroporto verso le 15:00</li>
+</ul>
+<div class="k" style="margin-top:10px"><b>Green Motion</b><span>Riconsegna 14:00 · aeroporto di Lisbona, Prior Velho 2685-337</span></div>
+<div class="k"><b>Goldcar</b><span>Riconsegna all'ufficio in città · Alameda das Comunidades Portuguesas, 1700-007</span></div>
+<div class="k"><b>16:55</b><span>Riccardo · Lucrezia</span></div>
+<div class="k"><b>18:35</b><span>Rachele · Alessia · Riccardo Liao · Carlotta · Raffaele · Clarissa</span></div>
+<div class="dang">Le due auto si riconsegnano in due posti diversi: una in aeroporto, una in centro città.</div>
+</section>
 
-      <div class="box c7"><div class="lab">Cosa facciamo</div>
-        <ul class="list">
-          <li>Passadiços do Paiva + ponte sospeso 516 — escursione ~3h30, 8 km, in salita, "difficile" ma fattibile</li>
-          <li>Biglietti fai-da-te (~2–5€) dal sito ufficiale — <b>niente GetYourGuide</b> (108€). Agosto non ancora prenotabile</li>
-          <li>Poi proseguire verso Peniche (surf principianti)</li>
-        </ul>
-        <div style="margin-top:.3rem"><a class="lk" href="https://www.passadicosdopaiva.pt/" target="_blank">Sito ufficiale Passadiços do Paiva</a></div>
-        <div class="opt note" style="margin-top:.2rem">⚠ Clarissa: 8 km di scale + 3h di guida può essere "too much" — valutare ritmo.</div>
-      </div>
-      <div class="box c5"><div class="lab">Dove dormiamo</div>
-        <div class="opt"><b>"Elia"</b> (appartamento), Peniche · 1 notte (12→13)</div>
-        <div class="opt big" style="color:var(--teal)">227 €</div>
-        <div class="opt">2 camere + matrimoniale + divano letto · ottime recensioni · parcheggio</div>
-        <div style="margin-top:.3rem"><span class="tag warn">Scelto · da prenotare</span></div>
-        <div class="note" style="margin-top:.3rem">Ok stare a 18–23 min (arriviamo tardi).</div>
-      </div>
-    </div>
-  </section>
+<section class="card" id="auto">
+<h2>Le due auto</h2>
+<h3 style="margin-top:12px">Auto 1 · Goldcar</h3>
+<div class="k"><b>Veicolo</b><span>MG ZS o similare · SUV compatto · automatico · A/C · 5 porte · 5 posti · km illimitati</span></div>
+<div class="k"><b>Conducente</b><span>Riccardo Calabrese · volo FR1386</span></div>
+<div class="k"><b>Prezzo</b><span>448,87 € · sola andata 150 € inclusi</span></div>
+<div class="k"><b>Ritiro</b><span>Avenida das Rent a Cars, Aeroporto do Porto, 4470-995 · navetta fino al banco</span></div>
+<div class="k"><b>Riconsegna</b><span>Alameda das Comunidades Portuguesas, Lisbona 1700-007</span></div>
+<div class="k"><b>Conferma</b><span><code>29379387</code></span></div>
+<div class="k"><b>Deposito</b><span>1.600 € bloccati · franchigia danni e furto 3.500 €</span></div>
+<div class="k"><b>Carburante</b><span>Stesso livello. Se manca: 50 € di servizio più il carburante.</span></div>
+<div class="btns"><a class="btn" href="tel:+351222076408">Assistenza Goldcar</a><a class="btn" href="docs/goldcar-voucher.pdf">Voucher PDF</a></div>
+<div class="warn">Sul voucher Goldcar non compare nessuna data né orario, solo gli indirizzi.</div>
 
-  <!-- G4 -->
-  <section class="slide" id="s6" style="--accent:#D9633B">
-    <div class="dhead">
-      <div class="dnum">4</div>
-      <div class="dwhen">Gio 13/08<small>Giorno 4</small></div>
-      <div class="droute">Peniche → Algarve (Sud)</div>
-      <div class="assign"><span class="lab2">Assegnato a</span> <span class="tag todo">Da assegnare</span></div>
-    </div>
-    <div class="bento">
-      <div class="box c3"><div class="lab">Partenza</div><div class="big">Peniche</div></div>
-      <div class="box c3"><div class="lab">Fine</div><div class="big">Algarve · Ferragudo</div></div>
-      <div class="box c6"><div class="lab">Viaggio</div><div class="leg"><b>Peniche → Algarve</b><span>~3h30 · parti ~16:00, arrivi ~19:30</span></div><div class="note" style="margin-top:.3rem">Si bypassa Lisbona (vista alla fine). Sintra rimossa: è a nord, fuori strada.</div></div>
+<h3 style="margin-top:18px">Auto 2 · Green Motion</h3>
+<div class="k"><b>Veicolo</b><span>Citroën C4 o similare · manuale · A/C · 5 posti · 4 porte · 2 valigie grandi</span></div>
+<div class="k"><b>Conducente</b><span>Riccardo Liao</span></div>
+<div class="k"><b>Pagata da</b><span>Alessia</span></div>
+<div class="k"><b>Ritiro</b><span>lun 10/08 14:00 · aeroporto di Porto, 477 R. da Estrada Lote 7, 4470-600 · navetta ogni 15 min</span></div>
+<div class="k"><b>Riconsegna</b><span>lun 17/08 14:00 · aeroporto di Lisbona, Prior Velho 2685-337</span></div>
+<div class="k"><b>Conferma</b><span>Booking <code>729152999</code></span></div>
+<div class="btns"><a class="btn" href="tel:+351256934500">Green Motion</a></div>
 
-      <div class="box c7"><div class="lab">Cosa facciamo</div>
-        <ul class="list">
-          <li>Mattina: mare / surf a Peniche, con calma</li>
-          <li>Opzione (dal doc): motoscafo arcipelago di Berlengas</li>
-          <li>~16:00: partenza verso sud, cena all'arrivo in Algarve</li>
-        </ul>
-        <div style="margin-top:.3rem"><a class="lk" href="https://www.getyourguide.com/it-it/peniche-l1560/peniche-lezioni-di-surf-con-istruttore-certificato-t1037523/" target="_blank">GetYourGuide · surf Peniche</a></div>
-      </div>
-      <div class="box c5"><div class="lab">Dove dormiamo</div>
-        <div class="opt"><b>Casa a Ferragudo</b> (Airbnb) · 2 notti (13→15), stesso posto <span class="tag book">Prenotata e pagata</span></div>
-        <div class="opt big" style="color:var(--terra)">~864 € (~54 € a testa/notte)</div>
-        <div class="opt">Ferragudo: borgo dell'Algarve di fronte a Portimão, ~15-20 min dalle grotte di Benagil e dal kayak. Fuori città, tranquilla.</div>
-        <div class="note" style="margin-top:.3rem">Pagata da Riccardo su Airbnb (importo esatto da confermare per Splitwise). Niente Albufeira/Faro.</div>
-      </div>
-    </div>
-  </section>
+<div class="warn" style="margin-top:16px"><b>Da portare a entrambi i banchi:</b> voucher, patente cartacea di ogni conducente (le digitali non sono accettate), carta di credito intestata al conducente principale con PIN, carta d'identità o passaporto, biglietto aereo di ritorno.<br>Patente da meno di 4 anni: 5,95 €/giorno, massimo 72 € (Goldcar).</div>
+<div class="dang">Il secondo conducente non è stato aggiunto su nessuna delle due auto.</div>
+</section>
 
-  <!-- G5 -->
-  <section class="slide" id="s7" style="--accent:#D9633B">
-    <div class="dhead">
-      <div class="dnum">5</div>
-      <div class="dwhen">Ven 14/08<small>Giorno 5</small></div>
-      <div class="droute">Algarve · grotte e kayak</div>
-      <div class="assign"><span class="lab2">Assegnato a</span> <span class="tag todo">Da assegnare</span></div>
-    </div>
-    <div class="bento">
-      <div class="box c3"><div class="lab">Partenza</div><div class="big">Algarve · Ferragudo</div></div>
-      <div class="box c3"><div class="lab">Fine</div><div class="big">Algarve · Ferragudo</div></div>
-      <div class="box c6"><div class="lab">Viaggio</div><div class="leg"><b>Base + spostamenti locali</b><span>grotte a 20–30 min</span></div><div class="note" style="margin-top:.3rem">Si dorme nello stesso posto del G4.</div></div>
+<section class="card" id="notti">
+<h2>Le sette notti</h2>
+<table>
+<tr><th>Notte</th><th>Dove</th><th>Struttura</th><th>Prezzo</th><th>Stato</th></tr>
+<tr><td>10→11</td><td>Porto</td><td>Souto Apartments</td><td>285 €</td><td>pagata · Clarissa</td></tr>
+<tr><td>11→12</td><td>Cambres, Lamego</td><td>Quinta dos Padrinhos</td><td>504 €</td><td>confermata</td></tr>
+<tr><td>12→13</td><td>Peniche</td><td>Residência Aviz</td><td>292 €</td><td>confermata</td></tr>
+<tr><td>13→15</td><td>Ferragudo</td><td>Sol de Ferragudo</td><td>828,28 €</td><td>pagata</td></tr>
+<tr><td>15→17</td><td>Lisbona</td><td>LovelyStay Town House</td><td>738 €</td><td>prenotata · Clarissa</td></tr>
+</table>
+</section>
 
-      <div class="box c7"><div class="lab">Cosa facciamo</div>
-        <ul class="list">
-          <li>Giornata intera: grotte e kayak in mare</li>
-          <li>Zona Benagil · Marinha · Carvoeiro (Algar Seco)</li>
-          <li>Fai-da-te con l'auto — <b>niente trekking GetYourGuide</b> (60€/persona: include trasporto e cibo)</li>
-        </ul>
-        <div style="margin-top:.3rem"><a class="lk" href="https://www.getyourguide.com/it-it/faro-l1238/da-faro-benagil-marinha-7-valli-algar-seco-avventura-t695100/" target="_blank">GetYourGuide · Benagil (rif.)</a></div>
-      </div>
-      <div class="box c5"><div class="lab">Dove dormiamo</div>
-        <div class="opt"><b>Casa a Ferragudo</b> (Airbnb) · 2ª notte (stesso posto del G4) <span class="tag book">Prenotata e pagata</span></div>
-        <div class="note" style="margin-top:.3rem">✓ Base a Ferragudo, vicino a Benagil per le grotte. Niente Faro.</div>
-      </div>
-    </div>
-  </section>
+<section class="card" id="docs">
+<h2>Documenti</h2>
+<div class="btns">
+<a class="btn p" href="docs/goldcar-voucher.pdf">Voucher Goldcar</a>
+<a class="btn" href="docs/cars-booking-voucher.pdf">Voucher cars.booking</a>
+<a class="btn" href="docs/booking-quinta-dos-padrinhos-douro.pdf">Quinta dos Padrinhos</a>
+<a class="btn" href="docs/booking-residencia-aviz-peniche.pdf">Residência Aviz</a>
+<a class="btn" href="docs/airbnb-sol-de-ferragudo.pdf">Sol de Ferragudo</a>
+<a class="btn" href="docs/presentazione-gruppo.pdf">Presentazione del gruppo</a>
+</div>
+<p class="sub" style="margin-top:10px">I PDF sono serviti da questo stesso sito, quindi restano scaricabili anche con poca rete. Salvateli sul telefono prima di partire.</p>
+</section>
 
-  <!-- G6 -->
-  <section class="slide" id="s8" style="--accent:#1B5E9B">
-    <div class="dhead">
-      <div class="dnum">6</div>
-      <div class="dwhen">Sab 15/08<small>Giorno 6</small></div>
-      <div class="droute">Algarve → Lisbona</div>
-      <div class="assign"><span class="lab2">Assegnato a</span> Rachele</div>
-    </div>
-    <div class="bento">
-      <div class="box c3"><div class="lab">Partenza</div><div class="big">Algarve · Ferragudo</div></div>
-      <div class="box c3"><div class="lab">Fine</div><div class="big">Lisbona</div></div>
-      <div class="box c6"><div class="lab">Viaggio</div><div class="leg"><b>Algarve → Lisbona</b><span>~2h30</span></div></div>
+<section class="card" id="soldi">
+<h2>Soldi</h2>
+<div class="k"><b>Saldo a testa</b><span>445 € verso Riccardo (cifra versata da Clarissa e Lucrezia il 09/08)</span></div>
+<div class="k"><b>IBAN Riccardo</b><span><code>IT92 C036 6901 6001 9376 9835 464</code> · BIC REVOITM2 · Revolut Bank UAB</span></div>
+<div class="k"><b>IBAN Raffaele</b><span><code>LT51 3250 0294 5427 4385</code> · BIC REVOLT21</span></div>
+<div class="k"><b>Splitwise</b><span>Gruppo creato da Carlotta il 18/06, tutto passa da lì</span></div>
+<div class="k"><b>In sospeso</b><span>Carlotta deve saldare con Riccardo e con Raffaele · Riccardo Liao non ha ancora pagato Riccardo · Alessia ha saldato pagando la seconda macchina</span></div>
+<div class="k"><b>Stima budget</b><span>circa 820 € a persona per 7 notti, fascia 770–950 €, voli esclusi</span></div>
+</section>
 
-      <div class="box c7"><div class="lab">Cosa facciamo</div>
-        <ul class="list">
-          <li>Mattina: partenza per Lisbona. Pomeriggio: giro città (chiese, piazze, fontane, da nord a sud)</li>
-          <li>LX Factory (figo, zero turistico) · Feira da Ladra (mercatino artigianale)</li>
-          <li>Cena: <b>Chapitô à Mesa</b> (vista città+mare — prenotare ASAP)</li>
-          <li>Pastéis de nata (almeno 2 al giorno!) · possibile corso per impararli</li>
-          <li>Ci si può splittare (mercato vs museo)</li>
-        </ul>
-      </div>
-      <div class="box c5"><div class="lab">Dove dormiamo</div>
-        <div class="opt"><b>Tandem Palácio Alfama</b>, Lisbona · 2 notti (15→17) <span class="tag warn">Da confermare</span></div>
-        <div class="opt"><span class="flag">✗ NO convento</span> (suore: divisi M/F + coprifuoco 21:30)</div>
-        <div class="opt">Opzione condivisa da Rachele (Booking, 8 persone, 15→17).</div>
-        <div class="note" style="margin-top:.3rem">Su Booking il prezzo ballava (fino a 1.054€/2 notti); sito ufficiale più basso. Verificare e prenotare. Con garage.</div>
-      </div>
-    </div>
-  </section>
+<section class="card" id="aperto">
+<h2>Ancora da fare</h2>
+<ul>
+<li>Assegnare un responsabile a <b>G4</b> e <b>G5</b></li>
+<li>Decidere il <b>G7</b>: Cabo da Roca o Arrábida</li>
+<li><b>Nessuna attività è prenotata</b>: biglietti Paiva, surf, kayak, Chapitô</li>
+<li>Biglietti Passadiços do Paiva: solo sul sito ufficiale, all'ultimo controllo agosto non era prenotabile</li>
+<li>Aggiungere il <b>secondo conducente</b> su entrambe le auto</li>
+<li>Decidere <b>chi guida</b> quale macchina</li>
+<li>Risolvere il <b>parcheggio a Peniche</b>, la struttura non ne ha</li>
+<li>Fissare un <b>punto di ritrovo e un orario</b> per il 10 agosto, non esiste da nessuna parte</li>
+<li>Saldare: Carlotta e Riccardo Liao</li>
+</ul>
+</section>
 
-  <!-- G7 -->
-  <section class="slide" id="s9" style="--accent:#B5476B">
-    <div class="dhead">
-      <div class="dnum">7</div>
-      <div class="dwhen">Dom 16/08<small>Giorno 7</small></div>
-      <div class="droute">Lisbona + gita</div>
-      <div class="assign"><span class="lab2">Assegnato a</span> Riccardo</div>
-    </div>
-    <div class="bento">
-      <div class="box c3"><div class="lab">Partenza</div><div class="big">Lisbona</div></div>
-      <div class="box c3"><div class="lab">Fine</div><div class="big">Lisbona</div></div>
-      <div class="box c6"><div class="lab">Viaggio</div><div class="leg"><b>Lisbona → gita → Lisbona</b><span>~45 min a tratta</span></div></div>
-
-      <div class="box c7"><div class="lab">Cosa facciamo <span class="tag warn" style="margin-left:auto">Da decidere</span></div>
-        <ul class="list">
-          <li>Opzione A (dal doc): Cabo da Roca — scogliere/castello + Praia da Ursa (5')</li>
-          <li>Opzione B: Parque Natural da Arrábida — Praia de Galápos, eventuale Cova da Mijona</li>
-        </ul>
-        <div class="opt note" style="margin-top:.4rem">Non discusso in call: scegliere in gruppo. Si potrebbe recuperare qui Sintra (vicino a Lisbona).</div>
-      </div>
-      <div class="box c5"><div class="lab">Dove dormiamo</div>
-        <div class="opt"><b>Lisbona</b> · 2ª notte (stessa base del G6)</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- G8 -->
-  <section class="slide" id="s10" style="--accent:#0E8F8A">
-    <div class="dhead">
-      <div class="dnum">8</div>
-      <div class="dwhen">Lun 17/08<small>Giorno 8</small></div>
-      <div class="droute">Lisbona → Aeroporto (LIS)</div>
-      <div class="assign"><span class="lab2">Assegnato a</span> Riccardo</div>
-    </div>
-    <div class="bento">
-      <div class="box c3"><div class="lab">Partenza</div><div class="big">Lisbona</div></div>
-      <div class="box c3"><div class="lab">Fine</div><div class="big">Aeroporto Lisbona</div></div>
-      <div class="box c6"><div class="lab">Viaggio</div><div class="leg"><b>Città + riconsegna auto</b><span>riconsegna entro le 14:00</span></div></div>
-
-      <div class="box c7"><div class="lab">Cosa facciamo</div>
-        <ul class="list"><li>Check-out</li><li>Ultimo giro a Lisbona</li><li>Riconsegna delle 2 auto (vedi pagina Auto)</li></ul>
-      </div>
-      <div class="box c5"><div class="lab">Partenze</div>
-        <div class="ftime"><b>16:55</b><span>Riccardo · Lucrezia</span></div>
-        <div class="ftime"><b>18:35</b><span>Rachele · Alessia · Riccardo Liao · Carlotta · Raffaele · Clarissa</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AUTO -->
-  <section class="slide" id="s11" style="--accent:#0E8F8A">
-    <div class="kicker">Auto a noleggio · entrambe prenotate</div>
-    <h2>Le 2 macchine</h2>
-    <div class="bento">
-      <div class="box c6"><div class="lab">Auto 1 · Goldcar <span class="tag book" style="margin-left:auto">Prenotata</span></div>
-        <div class="big">MG ZS o similare · SUV compatto</div>
-        <div class="note" style="margin:.2rem 0 .5rem">Automatico · A/C · 5 posti · 5 porte · km illimitati</div>
-        <div class="kv"><span class="k">Conducente</span><span>Riccardo Calabrese · volo FR1386</span></div>
-        <div class="kv"><span class="k">Prezzo</span><span>448,87 € totali · km illimitati</span></div>
-        <div class="kv"><span class="k">Ritiro</span><span>Aeroporto Porto — Avenida das Rent a Cars, 4470-995 (navetta al banco)</span></div>
-        <div class="kv"><span class="k">Riconsegna</span><span>Lisbona — Alameda das Comunidades Portuguesas, 1700-007</span></div>
-        <div class="kv"><span class="k">Conferma</span><span>Goldcar 29379387</span></div>
-        <div class="kv"><span class="k">Deposito</span><span>1.600€ bloccato · franchigia danni/furto 3.500€</span></div>
-        <div class="kv"><span class="k">Extra</span><span>Sola andata 150€ (incluso) · assistenza +351 222 076 408</span></div>
-      </div>
-      <div class="box c6"><div class="lab">Auto 2 · Green Motion <span class="tag book" style="margin-left:auto">Prenotata</span></div>
-        <div class="big">Citroën C4 o similare</div>
-        <div class="note" style="margin:.2rem 0 .5rem">Manuale · A/C · 5 posti · 4 porte · 2 valigie grandi</div>
-        <div class="kv"><span class="k">Conducente</span><span>Riccardo Liao</span></div>
-        <div class="kv"><span class="k">Note</span><span>Assicurazione inclusa · prezzo aumentato il 19/06</span></div>
-        <div class="kv"><span class="k">Ritiro</span><span>Lun 10/08 14:00 — Aeroporto Porto, 477 R. da Estrada Lote 7, 4470-600 (navetta ogni 15')</span></div>
-        <div class="kv"><span class="k">Riconsegna</span><span>Lun 17/08 14:00 — Aeroporto Lisbona, Prior Velho, 2685-337</span></div>
-        <div class="kv"><span class="k">Conferma</span><span>Booking 729152999</span></div>
-        <div class="kv"><span class="k">Telefono</span><span>Green Motion (351) 256 934 500</span></div>
-      </div>
-      <div class="box c12"><div class="lab">Da ricordare al ritiro &amp; da fare</div>
-        <div class="opt">📌 <b>Da portare:</b> voucher/eVoucher · patente di ogni guidatore (cartacea, no digitale) · carta di credito a nome del conducente principale (con PIN) · carta d'identità/passaporto · biglietto aereo di ritorno.</div>
-        <div class="opt" style="margin-top:.2rem">⛽ Serbatoio: riconsegnare allo stesso livello. 🚗 Patente da meno di 4 anni: +5,95€/giorno (max 72€, Goldcar).</div>
-        <div class="opt" style="margin-top:.2rem"><span class="flag">⚠ Da confermare:</span> aggiungere il <b>2° guidatore</b> su entrambe le auto (deciso in call, non presente nei voucher).</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOTELS -->
-  <section class="slide" id="s12">
-    <div class="kicker">Alloggi · stato</div>
-    <h2>Le 7 notti</h2>
-    <div class="hgrid">
-      <div class="hcard"><div class="d">10/08 <small>· Porto</small></div><div class="o">Souto Apartments <small>(Formosa saltata)</small></div><div class="pr">261 €</div><div class="row2"><span class="tag warn">In prenotazione</span><span class="tag ok">parcheggio</span></div></div>
-      <div class="hcard"><div class="d">11/08 <small>· Douro</small></div><div class="o">Villa piscina/BBQ (Airbnb)</div><div class="pr">364 €</div><div class="row2"><span class="tag warn">Da prenotare</span><span class="tag ok">parcheggio</span></div></div>
-      <div class="hcard"><div class="d">12/08 <small>· Peniche</small></div><div class="o">"Elia" (appartamento)</div><div class="pr">227 €</div><div class="row2"><span class="tag warn">Da prenotare</span><span class="tag ok">parcheggio</span></div></div>
-      <div class="hcard"><div class="d">13/08 <small>· Algarve</small></div><div class="o">Casa a Ferragudo (Airbnb, 2 notti)</div><div class="pr">~864 €</div><div class="row2"><span class="tag book">Prenotata ✓</span><span class="tag neu">pagata Riccardo</span></div></div>
-      <div class="hcard"><div class="d">14/08 <small>· Algarve</small></div><div class="o">Stesso posto del 13/08 (Ferragudo)</div><div class="pr">incl.</div><div class="row2"><span class="tag book">Prenotata ✓</span></div></div>
-      <div class="hcard"><div class="d">15/08 <small>· Lisbona</small></div><div class="o">Tandem Palácio Alfama · no convento</div><div class="pr">~?</div><div class="row2"><span class="tag warn">Da confermare</span><span class="tag neu">garage</span></div></div>
-      <div class="hcard"><div class="d">16/08 <small>· Lisbona</small></div><div class="o">Stessa base del 15/08</div><div class="pr">~?</div><div class="row2"><span class="tag warn">Da confermare</span></div></div>
-      <div class="hcard" style="background:transparent;border-style:dashed;box-shadow:none;justify-content:center"><div class="o note"><b>Regole:</b> ogni alloggio con parcheggio (2 auto) · budget indicativo ~50€/persona a notte · pagamenti su Splitwise.</div></div>
-    </div>
-  </section>
-
-  <!-- BUDGET -->
-  <section class="slide" id="s13">
-    <div class="kicker">Budget · stima a testa</div>
-    <h2>Quanto spendiamo (indicativo)</h2>
-    <div class="budget">
-      <div class="total"><div class="v"><span>€</span>820</div><div class="note" style="margin-top:.4rem">a persona · 7 notti<br>fascia €770–950</div></div>
-      <div class="bars">
-        <div class="bar"><div class="top"><span>Alloggi (5 scelti, da confermare)</span><b>~€330</b></div><div class="track"><div class="fill" style="width:80%;background:#1B5E9B"></div></div></div>
-        <div class="bar"><div class="top"><span>Cibo &amp; uscite</span><b>~€280</b></div><div class="track"><div class="fill" style="width:68%;background:#D9633B"></div></div></div>
-        <div class="bar"><div class="top"><span>Auto ×2 (Goldcar 449€ + Liao, benzina, pedaggi)</span><b>~€140</b></div><div class="track"><div class="fill" style="width:34%;background:#0E8F8A"></div></div></div>
-        <div class="bar"><div class="top"><span>Attività (surf, kayak, Paiva, pastéis)</span><b>~€60</b></div><div class="track"><div class="fill" style="width:15%;background:#B5832B"></div></div></div>
-      </div>
-    </div>
-    <p class="note" style="margin-top:1.2rem">Prezzi: Porto 261€ · Douro 364€ · Peniche 227€ · Algarve ~54€ a testa/notte · auto Goldcar 448,87€. Lisbona (Tandem) ancora da confermare. <b>Voli esclusi.</b> Tutto su Splitwise.</p>
-  </section>
-
-  <!-- TO-DO -->
-  <section class="slide" id="s14">
-    <div class="kicker">Riepilogo · prossima call domenica pomeriggio</div>
-    <h2>Decisioni aperte &amp; da fare</h2>
-    <div class="checks">
-      <div class="check"><span class="dot dotok"></span><div><b>Auto ×2 prenotate ✓</b><span>Goldcar (Riccardo, 448,87€) + Green Motion (Liao) — confermare il 2° guidatore</span></div></div>
-      <div class="check"><span class="dot"></span><div><b>Confermare Porto</b><span>Souto Apartments 261€ (la Formosa è saltata per overbooking) — Clarissa prenota</span></div></div>
-      <div class="check"><span class="dot"></span><div><b>Prenotare Douro &amp; Peniche</b><span>Villa 364€ (Rachele la ferma) e "Elia" 227€</span></div></div>
-      <div class="check"><span class="dot dotok"></span><div><b>Algarve prenotata ✓</b><span>Casa a Ferragudo (Airbnb), 13→15, pagata da Riccardo — inserire importo su Splitwise</span></div></div>
-      <div class="check"><span class="dot"></span><div><b>Prenotare Lisbona</b><span>Tandem Palácio Alfama (link Rachele), 2 notti, garage, no convento</span></div></div>
-      <div class="check"><span class="dot"></span><div><b>Assegnare G4 e G5</b><span>Nessun responsabile (Clarissa ha aggiornato la rotta sud)</span></div></div>
-      <div class="check"><span class="dot"></span><div><b>G7: Cabo da Roca o Arrábida?</b><span>+ decidere se recuperare Sintra</span></div></div>
-      <div class="check"><span class="dot"></span><div><b>Splitwise · Drive · Chapitô</b><span>Gruppo Splitwise creato (link nel gruppo) · cartella Google Drive per i voucher · prenotare Chapitô ASAP</span></div></div>
-    </div>
-  </section>
+<footer>
+Portogallo '26 · costruito sui voucher confermati, la presentazione del gruppo e la chat.<br>Ultimo aggiornamento 9 agosto 2026.
+</footer>
 
 </div>
 <script>
-  const deck=document.getElementById('deck');
-  const slides=[...document.querySelectorAll('.slide')];
-  const navlinks=[...document.querySelectorAll('.topnav a')];
-  const byId=id=>document.getElementById(id);
-  // smooth scroll for nav (within deck container)
-  navlinks.forEach(a=>a.addEventListener('click',e=>{
-    e.preventDefault(); const t=byId(a.getAttribute('href').slice(1)); if(t)t.scrollIntoView({behavior:'smooth'});
-  }));
-  // keyboard nav
-  let idx=0;
-  window.addEventListener('keydown',e=>{
-    if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault(); idx=Math.min(slides.length-1,idx+1); slides[idx].scrollIntoView({behavior:'smooth'});}
-    if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault(); idx=Math.max(0,idx-1); slides[idx].scrollIntoView({behavior:'smooth'});}
-  });
-  // active nav highlight
-  const io=new IntersectionObserver((ents)=>{ents.forEach(en=>{if(en.isIntersecting){
-    idx=slides.indexOf(en.target);
-    const id=en.target.id;
-    navlinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+id));
-  }});},{root:deck,threshold:.5});
-  slides.forEach(s=>io.observe(s));
+(function(){
+var days={"2026-08-10":"g1","2026-08-11":"g2","2026-08-12":"g3","2026-08-13":"g4","2026-08-14":"g5","2026-08-15":"g6","2026-08-16":"g7","2026-08-17":"g8"};
+var d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+var id=days[k];
+if(id){
+var el=document.getElementById(id);
+if(el){el.classList.add("now");}
+var link=document.querySelector('#nav a[href="#'+id+'"]');
+if(link){link.classList.add("on");}
+}
+})();
 </script>
 </body>
 </html>
